@@ -86,3 +86,16 @@
     text-shadow: var(--glow-violeta);
     margin-bottom: 10px;
 }
+
+/* ============================================================
+   RESPONSIVE — móvil (768px o menos)
+   ============================================================ */
+@media (max-width: 768px) {
+    .formulario {
+        max-width: 100%;   /* el formulario usa todo el ancho disponible */
+    }
+
+    .codigo-error {
+        font-size: 4rem;   /* el 404 gigante se achica en pantallas chicas */
+    }
+}

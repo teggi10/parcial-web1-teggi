@@ -238,3 +238,29 @@ table td {
 .reproductor iframe {
     display: block;
 }
+
+/* ============================================================
+   RESPONSIVE — móvil (768px o menos)
+   ============================================================ */
+@media (max-width: 768px) {
+    /* El texto y el aside dejan de ir lado a lado: se apilan en una columna. */
+    .contenido-con-aside {
+        flex-direction: column;
+    }
+
+    /* Cada tarjeta ocupa el ancho completo (una sola columna). */
+    .tarjeta {
+        flex-basis: 100%;
+    }
+
+    /* La tabla achica fuente y padding para no desbordar el ancho. */
+    table th,
+    table td {
+        font-size: 0.8rem;
+        padding: 8px 10px;
+    }
+
+    .hero-texto h2 {
+        font-size: 1.3rem;
+    }
+}

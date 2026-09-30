@@ -172,3 +172,28 @@ footer p span {
         transition: none !important;
     }
 }
+
+/* ============================================================
+   RESPONSIVE — punto de quiebre para móvil (desktop-first)
+   Estos estilos SOLO corren en pantallas de 768px o menos.
+   ============================================================ */
+@media (max-width: 768px) {
+    main {
+        margin: 24px auto;
+        padding: 0 16px;   /* menos aire lateral en pantallas chicas */
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+        letter-spacing: 1px;   /* menos espaciado para que el titulo no desborde */
+    }
+
+    nav ul li a {
+        padding: 10px 14px;
+        font-size: 0.8rem;
+    }
+
+    section h2 {
+        font-size: 1.2rem;
+    }
+}
