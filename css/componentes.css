@@ -15,59 +15,139 @@
     padding: 20px;
 }
 
-/* --- Hero (portada del index) --- */
+/* --- Hero asimetrico (portada del index) ---
+   Antes: imagen arriba + texto centrado abajo (layout de plantilla).
+   Ahora: poster al costado + titular grande. Jerarquia, no simetria:
+   el ojo sabe donde entrar. */
 .hero {
-    text-align: center;
-    margin-bottom: 50px;
-    background-color: var(--fondo-panel);
+    display: grid;
+    grid-template-columns: 300px 1fr;   /* columna fija para el poster + resto flexible */
+    gap: 38px;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.hero-poster {
     border: 1px solid var(--neon-violeta);
-    box-shadow: var(--glow-violeta);   /* el panel entero brilla en violeta */
-    border-radius: 6px;
+    border-radius: 8px;
+    box-shadow: var(--glow-violeta);
     overflow: hidden;
 }
 
-.hero img {
+.hero-poster img {
     width: 100%;
-    max-height: 480px;
-    /* 'contain' muestra el poster COMPLETO sin recortarlo (antes 'cover' lo cortaba). */
-    object-fit: contain;
-    background-color: #0a0118;
     display: block;
 }
 
-.hero-texto {
-    padding: 25px 20px;
+/* Kicker: metadatos chicos en mayusculas, por encima del titular. */
+.hero-kicker {
+    font-family: var(--fuente-titulo);
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--neon-naranja);
+    margin-bottom: 14px;
 }
 
-.hero-texto h2 {
+/* Titular grande que MANDA. La clase gana por especificidad al "section h2". */
+.hero-titular {
     font-family: var(--fuente-titulo);
-    font-size: 1.6rem;
+    font-weight: 800;
+    font-size: 3rem;
+    line-height: 1.05;
+    color: var(--texto);
+    text-shadow: 0 0 30px rgba(176, 38, 255, 0.4);
+    text-transform: none;
+    margin-bottom: 8px;
+}
+
+.hero-titular span {
+    color: var(--neon-violeta);
+}
+
+.hero-tagline {
+    font-size: 1.2rem;
     color: var(--neon-naranja);
-    text-shadow: var(--glow-naranja);
-    margin-bottom: 12px;
+    font-style: italic;
+    margin-bottom: 18px;
 }
 
 .hero-texto p {
-    font-size: 1rem;
-    color: #c0c0e0;
-    max-width: 700px;
-    margin: 0 auto;
+    color: #c7bde8;
+    max-width: 560px;
 }
 
-/* --- Tarjetas (reparto) --- */
-.tarjetas {
-    display: flex;
-    flex-wrap: wrap;
+/* --- Reparto: tarjeta DESTACADA del protagonista ---
+   Star-Lord ocupa el ancho completo, en horizontal: foto + texto al lado.
+   Es el lider de la pelicula, asi que pesa mas. Eso es jerarquia. */
+.destacado {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+    align-items: center;
+    border-color: var(--neon-violeta);
+    box-shadow: var(--glow-violeta);
+    margin-bottom: 24px;
+}
+
+.destacado img {
+    width: 100%;
+    height: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    object-position: 50% 20%;   /* encuadre hacia la cara, no al centro */
+    border-radius: 6px;
+}
+
+.destacado h3 {
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+/* Badge "Protagonista": etiqueta que refuerza la jerarquia. */
+.badge {
+    display: inline-block;
+    font-family: var(--fuente-titulo);
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--fondo);
+    background-color: var(--neon-naranja);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* --- Reparto: grilla BENTO (tamanos variados) ---
+   Antes: 5 tarjetas identicas (grilla de clones = aspecto generado).
+   Ahora: tamanos distintos a proposito, para dar ritmo. Grilla de 6 columnas:
+   ancha(4) + chica(2) en la fila 1; media(3) + media(3) en la fila 2. */
+.bento {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
     gap: 20px;
 }
 
-/* Solo lo que hace unica a la tarjeta; el fondo/borde vienen de .panel */
+/* Lo unico propio de la tarjeta; el fondo/borde vienen de .panel. */
 .tarjeta {
-    flex: 1 1 280px;
+    grid-column: span 3;   /* "media" por defecto (Groot, Rocket) */
     transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+.tarjeta.ancha {
+    grid-column: span 4;   /* co-protagonista (Gamora): mas ancha */
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 18px;
+    align-items: center;
+}
+
+.tarjeta.chica {
+    grid-column: span 2;   /* formato retrato angosto (Drax) */
+}
+
 /* Al pasar el mouse, la tarjeta se eleva y brilla en violeta. */
+.destacado:hover,
 .tarjeta:hover {
     transform: translateY(-6px);
     box-shadow: var(--glow-violeta);
@@ -75,21 +155,37 @@
 
 .tarjeta img {
     width: 100%;
-    height: 200px;
+    height: 220px;
     object-fit: cover;
+    object-position: 50% 22%;   /* FIX: encuadre hacia la cara (antes recortaba la cabeza) */
     border-radius: 4px;
     margin-bottom: 12px;
     background-color: #2a1a4e;
 }
 
-.tarjeta h3 {
-    font-size: 1rem;
+.tarjeta.chica img {
+    height: 300px;   /* retrato mas alto */
+}
+
+.tarjeta.ancha img {
+    height: 100%;
+    min-height: 220px;
+    margin-bottom: 0;
+}
+
+.tarjeta h3,
+.destacado h3 {
     color: #e8870a;
     margin-bottom: 4px;
+}
+
+.tarjeta h3 {
+    font-size: 1rem;
     margin-top: 0;
 }
 
-.tarjeta p.personaje {
+/* .personaje sin anclar a .tarjeta: lo usan tambien la destacada. */
+.personaje {
     color: #c080f0;
     font-style: italic;
     font-size: 0.9rem;
@@ -239,18 +335,252 @@ table td {
     display: block;
 }
 
+/* --- Lead del index (reemplaza el bloque "Bienvenidos al sitio") ---
+   Entrada con jerarquia: una primera linea grande, despues el detalle.
+   Dice lo mismo que el viejo relleno generico, pero no suena a plantilla. */
+.lead {
+    max-width: 760px;
+}
+
+.lead .primera {
+    font-size: 1.3rem;
+    color: var(--texto);
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.lead .primera b {
+    color: var(--neon-violeta);
+}
+
+.lead p {
+    color: #b8aed8;
+}
+
+/* --- Cita destacada: corta la monotonia de bloques apilados ---
+   Corrida a la derecha a proposito: un respiro visual asimetrico. */
+.cita {
+    border-left: 3px solid var(--neon-naranja);
+    padding: 6px 0 6px 22px;
+    margin: 30px 0 40px auto;
+    max-width: 620px;
+}
+
+.cita p {
+    font-family: var(--fuente-titulo);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--texto);
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+.cita span {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--neon-violeta);
+}
+
+/* --- Franja de datos: los numeros como GANCHOS, no como vinetas ---
+   La recaudacion o el anio son datos impactantes: merecen ser tiles grandes. */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.stat {
+    background-color: var(--fondo-panel);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 20px 16px;
+    text-align: center;
+}
+
+.stat.destacada {
+    border-color: var(--neon-naranja);
+    box-shadow: 0 0 18px rgba(255, 107, 26, 0.25);
+}
+
+.stat .num {
+    font-family: var(--fuente-titulo);
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--neon-violeta);
+    line-height: 1;
+}
+
+.stat.destacada .num {
+    color: var(--neon-naranja);
+}
+
+.stat .lbl {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9a8cc8;
+    margin-top: 8px;
+}
+
+/* --- Trama + ficha compacta (reemplaza el aside de vinetas del index) --- */
+.trama {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 30px;
+    align-items: start;
+}
+
+.meta {
+    background-color: var(--fondo-panel);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* El h3 de la ficha es compacto, no el h3 violeta grande de seccion. */
+.meta h3 {
+    font-family: var(--fuente-titulo);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--neon-naranja);
+    text-shadow: none;
+    margin: 0 0 14px;
+}
+
+.meta .fila {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px solid #2a1a4e;
+    font-size: 0.9rem;
+}
+
+.meta .fila:last-child {
+    border-bottom: none;
+}
+
+.meta .fila b {
+    color: #9a8cc8;
+    font-weight: 600;
+}
+
+.meta .fila span {
+    color: var(--texto);
+    text-align: right;
+}
+
+/* --- Intro de pagina: entrada con jerarquia, igual en todo el sitio ---
+   Un kicker chico + una bajada mas grande. Reemplaza el arranque abrupto
+   "header -> h2 -> muro de texto" que tenian todas las paginas por igual. */
+.page-intro {
+    max-width: 760px;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.page-intro .hero-kicker {
+    margin-bottom: 8px;
+}
+
+.page-intro p {
+    font-size: 1.2rem;
+    color: #c7bde8;
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+.page-intro p b {
+    color: var(--neon-violeta);
+}
+
+/* --- Bio en dos columnas (ficha de James Gunn en produccion) ---
+   Antes: foto apilada arriba + parrafos debajo. Ahora: retrato al costado. */
+.bio {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.bio img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--borde);
+    box-shadow: var(--glow-violeta);
+}
+
 /* ============================================================
    RESPONSIVE — móvil (768px o menos)
    ============================================================ */
 @media (max-width: 768px) {
-    /* El texto y el aside dejan de ir lado a lado: se apilan en una columna. */
-    .contenido-con-aside {
-        flex-direction: column;
+    /* Hero: el poster y el texto se apilan; el poster se achica y centra. */
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    /* Cada tarjeta ocupa el ancho completo (una sola columna). */
-    .tarjeta {
-        flex-basis: 100%;
+    .hero-poster {
+        max-width: 260px;
+        margin: 0 auto;
+    }
+
+    .hero-titular {
+        font-size: 2.1rem;
+    }
+
+    /* La franja de datos pasa de 4 a 2 columnas. */
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Trama + ficha, y la cita, pasan a una sola columna. */
+    .trama {
+        grid-template-columns: 1fr;
+    }
+
+    .cita {
+        margin-left: 0;
+    }
+
+    /* Reparto: destacada y bento se apilan en una columna. */
+    .destacado {
+        grid-template-columns: 1fr;
+    }
+
+    .bento {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta,
+    .tarjeta.ancha,
+    .tarjeta.chica {
+        grid-column: auto;
+    }
+
+    .tarjeta.ancha {
+        grid-template-columns: 1fr;   /* la ancha deja de ser horizontal */
+    }
+
+    .tarjeta.ancha img {
+        margin-bottom: 12px;
+    }
+
+    /* La bio (Gunn) deja de ser dos columnas; el retrato se achica. */
+    .bio {
+        grid-template-columns: 1fr;
+    }
+
+    .bio img {
+        max-width: 280px;
+    }
+
+    /* El texto y el aside (otras paginas) se apilan en una columna. */
+    .contenido-con-aside {
+        flex-direction: column;
     }
 
     /* La tabla achica fuente y padding para no desbordar el ancho. */
@@ -258,9 +588,5 @@ table td {
     table td {
         font-size: 0.8rem;
         padding: 8px 10px;
-    }
-
-    .hero-texto h2 {
-        font-size: 1.3rem;
     }
 }

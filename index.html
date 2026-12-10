@@ -38,93 +38,89 @@
 
     <main>
 
+        <!-- HERO: poster al costado + titular grande. Rompe el layout
+             "imagen arriba / texto centrado abajo" tipico de plantilla. -->
         <section class="hero">
-            <img src="img/poster.jpg" alt="Poster oficial de Guardianes de la Galaxia">
+            <div class="hero-poster">
+                <img src="img/poster.jpg" alt="Poster oficial de Guardianes de la Galaxia">
+            </div>
             <div class="hero-texto">
-                <h2>Una aventura galáctica sin igual</h2>
+                <p class="hero-kicker">2014 · James Gunn · Marvel Studios</p>
+                <h2 class="hero-titular">Una aventura <span>galáctica</span> sin igual</h2>
+                <p class="hero-tagline">Cinco inadaptados. Una galaxia por salvar.</p>
                 <p>
-                    En el vasto universo, un grupo de inadaptados se une para salvar a la galaxia
-                    de una amenaza devastadora. Acción, humor y corazón en una de las películas
-                    más originales del Universo Cinematográfico de Marvel.
+                    Un grupo de marginales se une para frenar una amenaza devastadora.
+                    Acción, humor y corazón en una de las películas más originales del
+                    Universo Cinematográfico de Marvel.
                 </p>
             </div>
         </section>
 
-        <section>
-            <h2>Bienvenidos al sitio</h2>
-            <p>
-                <strong>Guardianes de la Galaxia</strong> (2014), dirigida por James Gunn,
-                revolucionó el género de los superhéroes al presentar un equipo de antihéroes
-                caóticos, divertidos y profundamente humanos —aunque ninguno de ellos lo sea del todo—
-                en un contexto de ciencia ficción espacial.
+        <!-- LEAD: entrada con jerarquia real, sin el generico "Bienvenidos al sitio". -->
+        <section class="lead">
+            <p class="primera">
+                <b>Guardianes de la Galaxia</b> revolucionó el cine de superhéroes: un equipo
+                de antihéroes caóticos, divertidos y profundamente humanos —aunque ninguno
+                lo sea del todo.
             </p>
             <p>
-                La película combina el <strong>humor irreverente</strong>, la acción
-                espectacular y una banda sonora icónica de los años 70 y 80 para crear
-                una experiencia cinematográfica única dentro del Universo Marvel.
-            </p>
-            <p>
-                En este sitio encontrarás todo sobre la película: su historia, su reparto,
-                el proceso de producción, curiosidades del rodaje y los premios que cosechó.
+                James Gunn mezcló el tono épico del espacio con un humor irreverente y una
+                banda sonora ochentosa que se volvió tan protagonista como los personajes.
             </p>
         </section>
 
+        <!-- CITA: rompe el ritmo de bloques apilados con un respiro visual. -->
+        <aside class="cita">
+            <p>"Somos los Guardianes de la Galaxia."</p>
+            <span>— Peter Quill / Star-Lord</span>
+        </aside>
+
+        <!-- DATOS como ganchos: numeros grandes, no una lista de vinetas. -->
         <section>
-            <h2>Ficha técnica</h2>
-            <div class="contenido-con-aside">
-                <div class="texto-principal">
+            <h2>La película en números</h2>
+            <div class="stats">
+                <div class="stat destacada">
+                    <div class="num">$773M</div>
+                    <div class="lbl">Recaudación</div>
+                </div>
+                <div class="stat">
+                    <div class="num">2014</div>
+                    <div class="lbl">Estreno</div>
+                </div>
+                <div class="stat">
+                    <div class="num">121'</div>
+                    <div class="lbl">Duración</div>
+                </div>
+                <div class="stat">
+                    <div class="num">PG-13</div>
+                    <div class="lbl">Clasificación</div>
+                </div>
+            </div>
+
+            <div class="trama">
+                <div>
                     <h3>Trama</h3>
                     <p>
                         Peter Quill, un aventurero espacial conocido como Star-Lord, se convierte
                         en el objetivo de una implacable caza de recompensas tras robar un misterioso
-                        artefacto. Para sobrevivir, se alía con cuatro inadaptados: Gamora, Drax el
-                        Destructor, Rocket (un mapache modificado genéticamente) y Groot (un árbol humanoide).
-                        Juntos forman los <em>Guardianes de la Galaxia</em>.
+                        artefacto. Para sobrevivir, se alía con Gamora, Drax el Destructor, Rocket
+                        (un mapache modificado genéticamente) y Groot (un árbol humanoide). Juntos
+                        forman los <em>Guardianes de la Galaxia</em>.
                     </p>
                     <h3>Género</h3>
                     <p>
-                        Superhéroes / Ciencia ficción / Acción / Comedia. La película destaca por
-                        mezclar el tono épico del espacio con un humor inesperado y personajes
-                        profundamente trabajados emocionalmente.
+                        Superhéroes / Ciencia ficción / Acción / Comedia. Destaca por mezclar el
+                        tono épico del espacio con un humor inesperado y personajes profundamente
+                        trabajados emocionalmente.
                     </p>
                 </div>
-                <aside class="panel">
-                    <h3>Datos rápidos</h3>
-                    <ul>
-                        <li>
-                            <strong>Director</strong>
-                            James Gunn
-                        </li>
-                        <li>
-                            <strong>Año</strong>
-                            2014
-                        </li>
-                        <li>
-                            <strong>Duración</strong>
-                            121 minutos
-                        </li>
-                        <li>
-                            <strong>Género</strong>
-                            Acción / Comedia / Sci-Fi
-                        </li>
-                        <li>
-                            <strong>Clasificación</strong>
-                            PG-13
-                        </li>
-                        <li>
-                            <strong>Recaudación</strong>
-                            $773 millones
-                        </li>
-                        <li>
-                            <strong>Estudio</strong>
-                            Marvel Studios
-                        </li>
-                        <li>
-                            <strong>Distribución</strong>
-                            Walt Disney Pictures
-                        </li>
-                    </ul>
-                </aside>
+                <div class="meta">
+                    <h3>Ficha técnica</h3>
+                    <div class="fila"><b>Director</b><span>James Gunn</span></div>
+                    <div class="fila"><b>Género</b><span>Acción / Sci-Fi</span></div>
+                    <div class="fila"><b>Estudio</b><span>Marvel Studios</span></div>
+                    <div class="fila"><b>Distribución</b><span>Walt Disney</span></div>
+                </div>
             </div>
         </section>
 
