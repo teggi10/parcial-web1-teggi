@@ -4,15 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Guardianes de la Galaxia - Contacto</title>
-    <!-- Favicon: SVG con un emoji embebido. Va en TODAS las paginas. -->
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
 
-    <!-- Google Fonts: Orbitron (titulos) + Inter (cuerpo). -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 
-    <!-- CSS modular: estructura + componentes (redes, tabla) + formulario -->
     <link rel="stylesheet" href="css/estructura.css">
     <link rel="stylesheet" href="css/componentes.css">
     <link rel="stylesheet" href="css/formulario.css">
@@ -36,23 +34,18 @@
 
     <main>
 
-        <!-- Intro de pagina: entrada con jerarquia (igual en todo el sitio). -->
         <div class="page-intro">
             <p class="hero-kicker">Contacto</p>
             <p>Mandanos tu mensaje, seguí las <b>cuentas oficiales</b> y mirá dónde ver la película.</p>
         </div>
 
-        <!-- Formulario de contacto.
-             action="confirmacion.html" -> a donde va al enviar.
-             method="get" -> en un sitio estatico (sin servidor) es la unica forma de
-             "redirigir" al enviar; post necesitaria un backend que reciba los datos. -->
         <section>
             <h2>Contactanos</h2>
             <p>¿Tenés algo para decir sobre la peli? Mandanos tu mensaje.</p>
 
             <form class="formulario" action="confirmacion.html" method="get">
                 <div class="campo">
-                    <!-- for + id atan el label con el input (accesibilidad y click). -->
+
                     <label for="nombre">Nombre</label>
                     <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
                 </div>
@@ -63,13 +56,13 @@
                 </div>
 
                 <div class="campo">
-                    <!-- type="email": el navegador valida el formato del correo automaticamente. -->
+
                     <label for="email">Correo electrónico</label>
                     <input type="email" id="email" name="email" required placeholder="tucorreo@ejemplo.com">
                 </div>
 
                 <div class="campo">
-                    <!-- minlength: exige un minimo de caracteres antes de dejar enviar. -->
+
                     <label for="mensaje">Mensaje</label>
                     <textarea id="mensaje" name="mensaje" rows="5" required minlength="10" placeholder="Escribí tu mensaje..."></textarea>
                 </div>

@@ -1,31 +1,18 @@
-/* ============================================================
-   ESTRUCTURA GENERAL
-   Esqueleto que se repite en TODAS las paginas del sitio:
-   variables, reset, body, header, nav, main, titulos y footer.
-   Este archivo se enlaza SIEMPRE.
-   ============================================================ */
-
-/* Variables globales (paleta synthwave + tipografia + glow).
-   Se definen una vez y se reutilizan con var(--nombre). */
 :root {
-    /* Fondos (negro purpura, de mas oscuro a mas claro) */
+
     --fondo:          #0d0221;
     --fondo-panel:    #190833;
     --borde:          #3a1a6e;
 
-    /* Neones (saturados, para que "brillen" contra el fondo) */
-    --neon-naranja:   #ff6b1a;   /* naranja atardecer */
-    --neon-violeta:   #b026ff;   /* violeta electrico */
+    --neon-naranja:   #ff6b1a;
+    --neon-violeta:   #b026ff;
 
-    /* Texto */
     --texto:          #e6e0ff;
     --texto-suave:    #a99fd0;
 
-    /* Tipografias */
     --fuente-titulo:  'Orbitron', sans-serif;
     --fuente-cuerpo:  'Inter', sans-serif;
 
-    /* Glow reutilizable: resplandor de neon para titulos y bordes */
     --glow-naranja:   0 0 8px rgba(255, 107, 26, 0.7);
     --glow-violeta:   0 0 10px rgba(176, 38, 255, 0.6);
 }
@@ -37,7 +24,7 @@
 }
 
 body {
-    font-family: var(--fuente-cuerpo);   /* Inter: cuerpo legible */
+    font-family: var(--fuente-cuerpo);
     background-color: var(--fondo);
     color: var(--texto);
     line-height: 1.7;
@@ -46,13 +33,13 @@ body {
 header {
     background-color: var(--fondo-panel);
     border-bottom: 3px solid var(--neon-naranja);
-    box-shadow: var(--glow-naranja);   /* el borde inferior "brilla" */
+    box-shadow: var(--glow-naranja);
     padding: 20px;
     text-align: center;
 }
 
 header h1 {
-    font-family: var(--fuente-titulo);   /* Orbitron: solo en titulos */
+    font-family: var(--fuente-titulo);
     font-size: 2rem;
     color: var(--neon-naranja);
     text-shadow: var(--glow-naranja);
@@ -88,7 +75,7 @@ nav ul li a {
     font-weight: bold;
     font-size: 0.9rem;
     text-transform: uppercase;
-    transition: color 0.25s ease, background-color 0.25s ease;   /* animacion suave al pasar el mouse */
+    transition: color 0.25s ease, background-color 0.25s ease;
 }
 
 nav ul li a:hover,
@@ -98,8 +85,6 @@ nav ul li a.activo {
     text-shadow: var(--glow-naranja);
 }
 
-/* Animacion de entrada: el contenido aparece con un fade y una leve subida.
-   @keyframes define los "fotogramas"; luego se aplica con la propiedad animation. */
 @keyframes aparecer {
     from {
         opacity: 0;
@@ -115,7 +100,7 @@ main {
     max-width: 1100px;
     margin: 40px auto;
     padding: 0 30px;
-    animation: aparecer 0.6s ease-out;   /* corre una vez al cargar la pagina */
+    animation: aparecer 0.6s ease-out;
 }
 
 section {
@@ -123,7 +108,7 @@ section {
 }
 
 section h2 {
-    font-family: var(--fuente-titulo);   /* Orbitron */
+    font-family: var(--fuente-titulo);
     font-size: 1.4rem;
     color: var(--neon-naranja);
     text-shadow: var(--glow-naranja);
@@ -162,8 +147,6 @@ footer p span {
     color: var(--neon-naranja);
 }
 
-/* Accesibilidad: si el usuario pide reducir el movimiento en su sistema,
-   desactivamos animaciones y transiciones. */
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -173,19 +156,15 @@ footer p span {
     }
 }
 
-/* ============================================================
-   RESPONSIVE — punto de quiebre para móvil (desktop-first)
-   Estos estilos SOLO corren en pantallas de 768px o menos.
-   ============================================================ */
 @media (max-width: 768px) {
     main {
         margin: 24px auto;
-        padding: 0 16px;   /* menos aire lateral en pantallas chicas */
+        padding: 0 16px;
     }
 
     header h1 {
         font-size: 1.4rem;
-        letter-spacing: 1px;   /* menos espaciado para que el titulo no desborde */
+        letter-spacing: 1px;
     }
 
     nav ul li a {

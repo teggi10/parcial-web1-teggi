@@ -1,13 +1,6 @@
-/* ============================================================
-   FORMULARIO Y PAGINAS DE MENSAJE
-   Estilos especificos del formulario de contacto y de las
-   paginas de confirmacion y error (404).
-   Se enlaza solo en contacto, confirmacion y 404.
-   ============================================================ */
-
 .formulario {
     display: flex;
-    flex-direction: column;   /* apila los campos en columna */
+    flex-direction: column;
     gap: 18px;
     max-width: 500px;
 }
@@ -38,10 +31,9 @@
 }
 
 .campo textarea {
-    resize: vertical;   /* solo se puede agrandar hacia abajo, no romper el ancho */
+    resize: vertical;
 }
 
-/* :focus = cuando el campo esta seleccionado. Glow para dar feedback al usuario. */
 .campo input:focus,
 .campo textarea:focus {
     outline: none;
@@ -61,23 +53,21 @@
     padding: 12px 24px;
     cursor: pointer;
     align-self: flex-start;
-    text-decoration: none;          /* por si se usa en un <a> (confirmacion / 404) */
+    text-decoration: none;
     display: inline-block;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .boton-enviar:hover {
     box-shadow: var(--glow-naranja);
-    transform: translateY(-2px);    /* pequeña animacion al pasar el mouse */
+    transform: translateY(-2px);
 }
 
-/* Pagina de confirmacion / error: mensaje centrado */
 .mensaje-centrado {
     text-align: center;
     padding: 40px 20px;
 }
 
-/* Codigo de error grande (pagina 404) */
 .codigo-error {
     font-family: var(--fuente-titulo);
     font-size: 6rem;
@@ -87,15 +77,12 @@
     margin-bottom: 10px;
 }
 
-/* ============================================================
-   RESPONSIVE — móvil (768px o menos)
-   ============================================================ */
 @media (max-width: 768px) {
     .formulario {
-        max-width: 100%;   /* el formulario usa todo el ancho disponible */
+        max-width: 100%;
     }
 
     .codigo-error {
-        font-size: 4rem;   /* el 404 gigante se achica en pantallas chicas */
+        font-size: 4rem;
     }
 }
