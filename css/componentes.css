@@ -358,7 +358,8 @@ table td {
 }
 
 /* --- Cita destacada: corta la monotonia de bloques apilados ---
-   Corrida a la derecha a proposito: un respiro visual asimetrico. */
+   Alineada a la izquierda con el resto del contenido; la barra naranja
+   y la tipografia de titulo la hacen resaltar sin romper la grilla. */
 .cita {
     border-left: 3px solid var(--neon-naranja);
     padding: 6px 0 6px 22px;
